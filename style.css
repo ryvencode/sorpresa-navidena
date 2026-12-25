@@ -1,0 +1,2258 @@
+/* variables y configuracion general */
+
+:root {
+  --night: #061228;
+  --night-light: #10213b;
+  --pine: #0b493b;
+  --gold: #e8c77b;
+  --gold-light: #fff0c5;
+  --wine: #762c42;
+  --snow: #fffaf1;
+  --text: #f8f2e9;
+  --muted: #c4c5d0;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Montserrat", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 75%, #112c3a 0%, transparent 48%),
+    linear-gradient(180deg, #030b1b 0%, var(--night) 55%, #091a2b 100%);
+  font-family: var(--font-body);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* cielo, luna y estrellas fondo */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.moon {
+  position: absolute;
+  top: 8%;
+  right: 13%;
+  width: 85px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff4d7;
+  box-shadow:
+    0 0 25px #fff1c566,
+    0 0 80px #e8c77b33;
+  animation: moonGlow 5s ease-in-out infinite alternate;
+}
+
+.moon::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 20px;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: var(--night);
+}
+
+.shooting-star {
+  position: absolute;
+  width: 110px;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #fff5d9, transparent);
+  transform: rotate(-35deg);
+  animation: shootingStar 7s linear infinite;
+}
+
+.shooting-star.one {
+  top: 20%;
+  left: 15%;
+  animation-delay: 1s;
+}
+
+.shooting-star.two {
+  top: 36%;
+  right: 12%;
+  animation-delay: 4s;
+}
+
+.constellation {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.constellation-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff4d5;
+  box-shadow: 0 0 8px 2px #fff4d566;
+  animation: starTwinkle 3s ease-in-out infinite alternate;
+}
+
+/* nieve */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.snowflake {
+  position: absolute;
+  top: -15px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.75;
+  animation: snowFall linear infinite;
+}
+
+.snow--far .snowflake {
+  opacity: 0.35;
+  filter: blur(1px);
+}
+
+.snow--near .snowflake {
+  opacity: 0.8;
+  box-shadow: 0 0 5px #fff8;
+}
+
+/* bosque */
+
+.forest {
+  position: fixed;
+  z-index: 1;
+  bottom: -35px;
+  left: 0;
+  width: 100%;
+  height: 190px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.forest i {
+  position: relative;
+  width: 0;
+  height: 0;
+  border-left: 65px solid transparent;
+  border-right: 65px solid transparent;
+  border-bottom: 150px solid #071d25;
+}
+
+.forest i:nth-child(even) {
+  transform: scale(0.75);
+  border-bottom-color: #0a292c;
+}
+
+.forest i::after {
+  content: "";
+  position: absolute;
+  top: 125px;
+  left: -5px;
+  width: 10px;
+  height: 45px;
+  background: #101c24;
+}
+
+/* contenido principal */
+
+.experience {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 65px 35px 110px;
+}
+
+/* introduccion */
+
+.intro {
+  position: relative;
+  z-index: 3;
+  width: min(650px, 100%);
+  text-align: center;
+  animation: introAppear 1.5s ease both;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    visibility 0.7s ease;
+}
+
+.intro.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-30px) scale(0.96);
+  pointer-events: none;
+}
+
+.eyebrow,
+.gallery-kicker,
+.message-kicker {
+  color: var(--gold);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  margin: 25px 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(3.3rem, 7vw, 6.2rem);
+  font-weight: 400;
+  line-height: 0.92;
+  text-shadow: 0 5px 35px #0008;
+}
+
+.intro h1 em {
+  color: var(--gold-light);
+  font-weight: 400;
+}
+
+.intro-copy {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+
+.surprise-button {
+  margin-top: 40px;
+  padding: 17px 28px;
+  color: #352a22;
+  border: 1px solid #fff0c5;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #fff0c5, #d9b66f);
+  box-shadow: 0 0 35px #e8c77b33;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.surprise-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 45px #e8c77b66;
+}
+
+.surprise-button span,
+.surprise-button b {
+  margin: 0 5px;
+}
+
+/* escena de naavidad */
+
+.scene {
+  display: none;
+  position: relative;
+  width: min(1250px, 100%);
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr) 0fr;
+  align-items: center;
+  gap: 0;
+  opacity: 0;
+}
+
+.scene.is-active {
+  display: grid;
+  animation: sceneAppear 1.6s ease forwards;
+}
+
+/* columna del arbol y primera carta */
+
+.scene-main {
+  position: relative;
+  min-width: 0;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition:
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 1.4s ease;
+}
+
+.tree-aura {
+  position: absolute;
+  top: 13%;
+  left: 50%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: #d5ad5b0c;
+  filter: blur(45px);
+  transform: translateX(-50%);
+  animation: auraPulse 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* arbol */
+
+.tree-wrap {
+  position: relative;
+  width: min(440px, 75vw);
+  margin: 0 auto;
+  filter: drop-shadow(0 15px 25px #0006);
+  transition:
+    width 1.4s ease,
+    transform 1.4s ease;
+}
+
+.tree {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.top-star {
+  position: absolute;
+  z-index: 2;
+  top: 1%;
+  left: 50%;
+  color: #ffe7a3;
+  font-size: 2.4rem;
+  text-shadow:
+    0 0 10px #ffe6a0,
+    0 0 30px #e8c77b;
+  transform: translateX(-50%);
+  animation: starGlow 2s ease-in-out infinite alternate;
+}
+
+.tree-shadow {
+  fill: #0006;
+}
+
+.trunk {
+  fill: #70472f;
+}
+
+.branch-line {
+  fill: none;
+  stroke: #65a17b;
+  stroke-width: 2;
+  opacity: 0.25;
+}
+
+.garlands path {
+  fill: none;
+  stroke: #e1bd72;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.lights circle {
+  fill: #ffe7a2;
+  filter: drop-shadow(0 0 7px #ffe7a2);
+  animation: treeLight 1.8s ease-in-out infinite alternate;
+}
+
+.lights circle:nth-child(even) {
+  animation-delay: 0.8s;
+}
+
+.baubles circle {
+  fill: url(#bauble);
+  stroke: #e8c77b;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 2px 5px #0006);
+}
+
+.gifts {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.gift {
+  position: relative;
+  width: 58px;
+  height: 48px;
+  border-radius: 3px;
+  box-shadow: 0 8px 12px #0005;
+}
+
+.gift::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: -4px;
+  width: calc(100% + 8px);
+  height: 11px;
+  border-radius: 3px;
+  background: inherit;
+  filter: brightness(1.2);
+}
+
+.gift::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 9px;
+  height: 100%;
+  background: #e9c77b;
+  transform: translateX(-50%);
+}
+
+.gift--gold {
+  background: #b78b3e;
+  height: 43px;
+}
+
+.gift--red {
+  background: #8d263b;
+  width: 65px;
+  height: 55px;
+}
+
+.gift--green {
+  background: #17604a;
+  height: 38px;
+}
+
+/* first message */
+
+.message {
+  position: relative;
+  width: min(580px, 100%);
+  margin: 20px auto 0;
+  padding: 20px 25px 25px;
+  opacity: 0;
+  transform: translateY(25px);
+  animation: messageAppear 1.5s ease 1.5s forwards;
+}
+
+.message-sparkle {
+  display: block;
+  margin-bottom: 13px;
+  color: var(--gold);
+  font-size: 1.4rem;
+  animation: starGlow 2s ease-in-out infinite alternate;
+}
+
+.message h2 {
+  margin: 10px 0 15px;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  font-weight: 500;
+}
+
+.message-placeholder {
+  color: #e1e0e5;
+  font-size: 0.82rem;
+  line-height: 2;
+  letter-spacing: 0.015em;
+}
+
+/* galeria pa la fotos */
+
+.memory-gallery {
+  min-width: 0;
+  width: 100%;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 10px 35px;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(45px);
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease,
+    visibility 1.2s ease;
+}
+
+.gallery-kicker {
+  text-align: center;
+  font-size: 0.6rem;
+}
+
+.gallery-title {
+  margin-top: -12px;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  font-weight: 500;
+  text-align: center;
+}
+
+.photo-stack {
+  width: min(310px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 8px 0 15px;
+}
+
+/* marco de cada foto */
+
+.photo-card {
+  position: relative;
+  width: min(265px, 90%);
+  padding: 10px 10px 25px;
+  background: #fffaf0;
+  border-radius: 3px;
+  box-shadow:
+    0 15px 35px #0007,
+    0 2px 5px #0004;
+  opacity: 0;
+  transform: translateY(35px) scale(0.9);
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e7e0d5;
+}
+
+.photo-card figcaption {
+  padding-top: 12px;
+  color: #51453b;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+/* inclinaciones alternadas */
+
+.photo-card--one {
+  transform: rotate(5deg) translateY(35px) scale(0.9);
+}
+
+.photo-card--two {
+  transform: rotate(-5deg) translateY(35px) scale(0.9);
+}
+
+.photo-card--three {
+  transform: rotate(4deg) translateY(35px) scale(0.9);
+}
+
+/* segunda dedicatoria ps */
+
+.second-message {
+  width: min(420px, 100%);
+  padding: 22px 18px;
+  border-top: 1px solid #e8c77b55;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+.second-message-sparkle {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--gold);
+  font-size: 1.3rem;
+}
+
+.second-message .message-kicker {
+  font-size: 0.58rem;
+}
+
+.second-message h2 {
+  margin: 10px 0;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.second-message p:last-child {
+  color: #e1e0e5;
+  font-size: 0.78rem;
+  line-height: 1.9;
+}
+
+/* transformacion a la 2da escena */
+
+.scene.is-revealed {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.78fr);
+  align-items: start;
+  gap: clamp(15px, 3vw, 45px);
+}
+
+.scene.is-revealed .scene-main {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 35px;
+  padding-top: 20px;
+}
+
+.scene.is-revealed .tree-wrap {
+  width: min(390px, 100%);
+}
+
+.scene.is-revealed .tree-aura {
+  width: 340px;
+  height: 340px;
+}
+
+.scene.is-revealed .message {
+  width: min(500px, 100%);
+}
+
+.scene.is-revealed .memory-gallery {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  overflow: visible;
+}
+
+/* entrada escalonada de las fotos */
+
+.scene.is-revealed .photo-card {
+  animation: photoAppear 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.scene.is-revealed .photo-card--one {
+  animation-delay: 0.35s;
+}
+
+.scene.is-revealed .photo-card--two {
+  animation-delay: 0.95s;
+}
+
+.scene.is-revealed .photo-card--three {
+  animation-delay: 1.55s;
+}
+
+/* Entrada final del segundo mensaje */
+
+.scene.is-revealed .second-message {
+  animation: secondMessageAppear 1.2s ease 2.5s forwards;
+}
+
+/* efecto al pasar el cursor sobre una foto */
+
+.photo-card:hover {
+  z-index: 3;
+  box-shadow:
+    0 22px 45px #0009,
+    0 0 25px #e8c77b22;
+}
+
+.photo-card--one:hover {
+  transform: rotate(2deg) scale(1.04);
+}
+
+.photo-card--two:hover {
+  transform: rotate(-2deg) scale(1.04);
+}
+
+.photo-card--three:hover {
+  transform: rotate(1deg) scale(1.04);
+}
+
+/* reproductor de musica */
+
+.music-player {
+  position: fixed;
+  z-index: 20;
+  right: 25px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: min(350px, calc(100% - 30px));
+  padding: 12px 16px;
+  border: 1px solid #ffffff20;
+  border-radius: 60px;
+  background: #08182bd9;
+  box-shadow: 0 10px 35px #0005;
+  backdrop-filter: blur(15px);
+}
+
+.music-toggle {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e8c77b99;
+  border-radius: 50%;
+  color: #30251a;
+  background: var(--gold);
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.08);
+}
+
+.music-info {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.music-info span {
+  color: var(--text);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.music-info small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.58rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+}
+
+.volume input {
+  width: 65px;
+  accent-color: var(--gold);
+}
+
+/* animaciones */
+
+@keyframes introAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sceneAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes messageAppear {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes photoAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes secondMessageAppear {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes starGlow {
+  from {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 5px #ffe6a0);
+  }
+
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 16px #ffe6a0);
+  }
+}
+
+@keyframes treeLight {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes auraPulse {
+  from {
+    opacity: 0.5;
+    transform: translateX(-50%) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+@keyframes moonGlow {
+  from {
+    box-shadow: 0 0 25px #fff1c566, 0 0 60px #e8c77b22;
+  }
+
+  to {
+    box-shadow: 0 0 35px #fff1c588, 0 0 90px #e8c77b44;
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  18% {
+    opacity: 0;
+    transform: translate(240px, 150px) rotate(-35deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(240px, 150px) rotate(-35deg);
+  }
+}
+
+@keyframes starTwinkle {
+  from {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes snowFall {
+  to {
+    transform: translate3d(35px, 110vh, 0);
+  }
+}
+
+/* diseño adaptivo */
+
+@media (max-width: 850px) {
+  .experience {
+    padding: 55px 22px 120px;
+  }
+
+  .scene.is-revealed {
+    grid-template-columns: minmax(0, 0.9fr) minmax(250px, 1fr);
+    gap: 15px;
+  }
+
+  .scene.is-revealed .tree-wrap {
+    width: min(330px, 100%);
+  }
+
+  .message {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .message-placeholder {
+    font-size: 0.74rem;
+  }
+
+  .photo-card {
+    width: min(240px, 95%);
+  }
+}
+
+@media (max-width: 650px) {
+  .experience {
+    align-items: flex-start;
+    padding: 65px 18px 120px;
+  }
+
+  .intro {
+    margin-top: 15vh;
+  }
+
+  .moon {
+    width: 55px;
+    right: 9%;
+  }
+
+  .moon::after {
+    width: 55px;
+    height: 55px;
+  }
+
+  .scene.is-active {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scene-main {
+    grid-column: 1;
+  }
+
+  .tree-wrap {
+    width: min(360px, 85vw);
+  }
+
+  .message {
+    margin-top: 15px;
+  }
+
+  .scene.is-revealed {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 45px;
+  }
+
+  .scene.is-revealed .scene-main {
+    position: relative;
+    top: auto;
+    grid-column: 1;
+    grid-row: auto;
+    padding-top: 0;
+  }
+
+  .scene.is-revealed .tree-wrap {
+    width: min(340px, 82vw);
+  }
+
+  .scene.is-revealed .memory-gallery {
+    grid-column: 1;
+    grid-row: auto;
+    padding-top: 5px;
+  }
+
+  .photo-stack {
+    gap: 28px;
+  }
+
+  .photo-card {
+    width: min(275px, 85%);
+  }
+
+  .second-message {
+    margin-top: 5px;
+  }
+
+  .music-player {
+    right: 50%;
+    bottom: 12px;
+    transform: translateX(50%);
+  }
+
+  .forest {
+    height: 120px;
+  }
+}
+
+@media (max-width: 380px) {
+  .intro h1 {
+    font-size: 3rem;
+  }
+
+  .surprise-button {
+    padding: 15px 19px;
+    font-size: 0.68rem;
+  }
+
+  .message h2 {
+    font-size: 2rem;
+  }
+
+  .music-player {
+    gap: 9px;
+    padding: 10px 12px;
+  }
+
+  .volume input {
+    width: 48px;
+  }
+}
+
+/* movimiento reducido pa que no le explote el telefono */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* entrada individual de las fotos con sus inclinaciones */
+
+.scene.is-revealed .photo-card--one {
+  animation: photoOneAppear 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+.scene.is-revealed .photo-card--two {
+  animation: photoTwoAppear 1s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
+}
+
+.scene.is-revealed .photo-card--three {
+  animation: photoThreeAppear 1s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
+}
+
+@keyframes photoOneAppear {
+  from {
+    opacity: 0;
+    transform: rotate(5deg) translateY(35px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(5deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes photoTwoAppear {
+  from {
+    opacity: 0;
+    transform: rotate(-5deg) translateY(35px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-5deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes photoThreeAppear {
+  from {
+    opacity: 0;
+    transform: rotate(4deg) translateY(35px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(4deg) translateY(0) scale(1);
+  }
+}
+
+
+/* segunda escena el arco */
+
+/* la escena ocupa todo el espacio disponible */
+.scene.is-revealed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+/* el arbol y la primera dedicatoria desaparecen */
+.scene.is-revealed .scene-main {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  padding: 0;
+  pointer-events: none;
+  animation: fadeOutFirstScene 1.5s ease forwards;
+}
+
+/* la galeria ocupa el centro */
+.scene.is-revealed .memory-gallery {
+  position: relative;
+  grid-column: auto;
+  grid-row: auto;
+  width: 100%;
+  max-width: 950px;
+  padding: 20px;
+  gap: 28px;
+  overflow: visible;
+
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* nombre de la galeria */
+.scene.is-revealed .gallery-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+}
+
+.scene.is-revealed .gallery-title {
+  margin-top: -18px;
+  font-size: clamp(2.8rem, 5vw, 4rem);
+}
+
+/* las fotos forman un arco */
+.scene.is-revealed .photo-stack {
+  width: 100%;
+  max-width: 850px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 45px);
+  padding: 35px 10px 45px;
+}
+
+/* tamaño de las fotos */
+.scene.is-revealed .photo-card {
+  flex: 0 1 250px;
+  width: 250px;
+  max-width: 30%;
+  padding: 10px 10px 25px;
+  transform: translateY(40px);
+}
+
+/* primera foto: inclinada hacia la derecha */
+.scene.is-revealed .photo-card--one {
+  transform: rotate(-9deg) translateY(18px);
+}
+
+/* segunda foto: centrada y ligeramente elevada */
+.scene.is-revealed .photo-card--two {
+  transform: rotate(2deg) translateY(-15px);
+}
+
+/* tercera foto: inclinada hacia la izquierda */
+.scene.is-revealed .photo-card--three {
+  transform: rotate(9deg) translateY(18px);
+}
+
+/* animaciones de entrada del arco */
+.scene.is-revealed .photo-card--one {
+  animation: arcPhotoOne 1.1s ease 0.35s forwards;
+}
+
+.scene.is-revealed .photo-card--two {
+  animation: arcPhotoTwo 1.1s ease 0.85s forwards;
+}
+
+.scene.is-revealed .photo-card--three {
+  animation: arcPhotoThree 1.1s ease 1.35s forwards;
+}
+
+/* segunda dedicatoria centrada */
+.scene.is-revealed .second-message {
+  width: min(650px, 100%);
+  margin: 5px auto 0;
+  padding: 28px 20px;
+  border-top: 1px solid #e8c77b55;
+  text-align: center;
+  animation: secondMessageAppear 1.3s ease 2.4s forwards;
+}
+
+.scene.is-revealed .second-message h2 {
+  font-size: clamp(2.3rem, 4vw, 3.2rem);
+}
+
+.scene.is-revealed .second-message p:last-child {
+  font-size: 0.85rem;
+  line-height: 2;
+}
+
+/* desaparece de la primera escena */
+@keyframes fadeOutFirstScene {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -55%) scale(0.92);
+  }
+}
+
+/* Animaciones de las fotografías */
+@keyframes arcPhotoOne {
+  from {
+    opacity: 0;
+    transform: rotate(-9deg) translateY(40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-9deg) translateY(18px) scale(1);
+  }
+}
+
+@keyframes arcPhotoTwo {
+  from {
+    opacity: 0;
+    transform: rotate(2deg) translateY(40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(2deg) translateY(-15px) scale(1);
+  }
+}
+
+@keyframes arcPhotoThree {
+  from {
+    opacity: 0;
+    transform: rotate(9deg) translateY(40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(9deg) translateY(18px) scale(1);
+  }
+}
+
+/* adaptacion pa telefonos */
+@media (max-width: 650px) {
+  .scene.is-revealed .memory-gallery {
+    padding: 15px 5px;
+    gap: 20px;
+  }
+
+  .scene.is-revealed .photo-stack {
+    gap: 8px;
+    padding: 25px 2px 35px;
+  }
+
+  .scene.is-revealed .photo-card {
+    flex: 1 1 0;
+    width: 33%;
+    max-width: 33%;
+    padding: 6px 6px 17px;
+  }
+
+  .scene.is-revealed .photo-card img {
+    aspect-ratio: 3 / 4;
+  }
+
+  .scene.is-revealed .photo-card figcaption {
+    font-size: 0.85rem;
+    padding-top: 8px;
+  }
+
+  .scene.is-revealed .photo-card--one {
+    transform: rotate(-7deg) translateY(10px);
+  }
+
+  .scene.is-revealed .photo-card--two {
+    transform: rotate(1deg) translateY(-8px);
+  }
+
+  .scene.is-revealed .photo-card--three {
+    transform: rotate(7deg) translateY(10px);
+  }
+
+  .scene.is-revealed .second-message {
+    padding: 22px 12px;
+  }
+}
+
+
+/* presentacion whole screen */
+
+/* evita el desplazamiento manual de la experiencia */
+html,
+body {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-y: hidden;
+}
+
+/* la experiencia ocupa exactamente la pantalla */
+.experience {
+  width: 100%;
+  height: 100svh;
+  min-height: 100vh;
+  padding: 25px 30px 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* la introducciom queda centrada */
+.intro {
+  margin: 0;
+}
+
+/* primera escena: árbol y mensaje centrados */
+.scene.is-active {
+  width: min(1100px, 100%);
+  height: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* el arbol se adapta a la altura disponible */
+.scene-main {
+  width: 100%;
+  max-height: 100%;
+  justify-content: center;
+}
+
+.tree-wrap {
+  width: min(390px, 48vh);
+  max-height: 55vh;
+}
+
+.tree {
+  max-height: 55vh;
+}
+
+/* ajuste del mensaje para que no empuje la escena */
+.message {
+  width: min(580px, 100%);
+  margin-top: 5px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* segunda escena: fotos centradas en pantalla */
+.scene.is-revealed {
+  height: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+/* evita que el reproductor tape contenido */
+.music-player {
+  z-index: 30;
+}
+
+/* ajustes pa pantallas pequenas */
+
+@media (max-width: 650px) {
+  .experience {
+    height: 100svh;
+    min-height: 100vh;
+    padding: 20px 15px 85px;
+  }
+
+  .scene.is-active {
+    height: 100%;
+  }
+
+  .tree-wrap {
+    width: min(310px, 65vh);
+  }
+
+  .tree {
+    max-height: 43vh;
+  }
+
+  .message {
+    margin-top: 0;
+    padding: 8px 12px;
+  }
+
+  .message h2 {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+  }
+
+  .message-placeholder {
+    font-size: 0.72rem;
+    line-height: 1.7;
+  }
+
+  .scene.is-revealed {
+    justify-content: flex-start;
+  }
+}
+
+/* pantallas con poca altura */
+@media (max-height: 700px) and (min-width: 651px) {
+  .tree-wrap {
+    width: min(300px, 42vh);
+  }
+
+  .tree {
+    max-height: 43vh;
+  }
+
+  .message {
+    margin-top: 0;
+    padding: 5px 15px;
+  }
+
+  .message h2 {
+    font-size: 2.3rem;
+  }
+}
+
+/* presentacion */
+
+/* la pagina se mantiene dentro del viewport */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.experience {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  padding: 24px 24px 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* introducciin inicial */
+.intro {
+  width: min(650px, 100%);
+  margin: 0;
+  text-align: center;
+}
+
+/* escena navideña: arbol y primera dedicatoria */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 20px 20px 100px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.scene.is-active {
+  display: flex;
+  opacity: 1;
+}
+
+.scene.is-active .scene-main {
+  position: relative;
+  inset: auto;
+  grid-column: auto;
+  grid-row: auto;
+  width: min(850px, 100%);
+  min-width: 0;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  transform: none;
+  animation: none;
+}
+
+.scene.is-active .tree-aura {
+  top: 12%;
+  left: 50%;
+  width: min(420px, 80vw);
+  height: min(420px, 80vw);
+  transform: translateX(-50%);
+}
+
+.scene.is-active .tree-wrap {
+  width: min(360px, 42vh, 78vw);
+  max-height: 46vh;
+  margin: 0 auto;
+}
+
+.scene.is-active .tree {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 46vh;
+  object-fit: contain;
+}
+
+.scene.is-active .message {
+  width: min(580px, 100%);
+  margin: 4px auto 0;
+  padding: 10px 20px 12px;
+  text-align: center;
+}
+
+/* segunda escena: las fotos y la segunda dedicatoria */
+.scene.is-revealed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 20px 20px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* el arbol y la primera dedicatoria se desvanecen en el centro */
+.scene.is-revealed .scene-main {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inset: auto;
+  width: min(850px, calc(100% - 40px));
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: fadeOutFirstScene 1.5s ease forwards;
+}
+
+/* la galeria aparece centrada en el viewport */
+.scene.is-revealed .memory-gallery {
+  position: relative;
+  inset: auto;
+  grid-column: auto;
+  grid-row: auto;
+  width: min(950px, 100%);
+  max-width: 950px;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  overflow: visible;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  animation: galleryAppear 1s ease 0.15s both;
+}
+
+.scene.is-revealed .gallery-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-align: center;
+}
+
+.scene.is-revealed .gallery-title {
+  margin: 0;
+  color: var(--gold-light);
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  text-align: center;
+}
+
+/* Tres fotografías en arco */
+.scene.is-revealed .photo-stack {
+  width: 100%;
+  max-width: 850px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 38px);
+  padding: 18px 10px 25px;
+}
+
+.scene.is-revealed .photo-card {
+  flex: 0 1 245px;
+  width: 245px;
+  max-width: 30%;
+  min-width: 0;
+  padding: 9px 9px 20px;
+  opacity: 0;
+}
+
+.scene.is-revealed .photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.scene.is-revealed .photo-card--one {
+  animation: arcPhotoOne 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+.scene.is-revealed .photo-card--two {
+  animation: arcPhotoTwo 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+}
+
+.scene.is-revealed .photo-card--three {
+  animation: arcPhotoThree 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+}
+
+/* segunda dedicatoria */
+.scene.is-revealed .second-message {
+  width: min(650px, 100%);
+  margin: 0 auto;
+  padding: 18px 18px 10px;
+  border-top: 1px solid #e8c77b55;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: secondMessageAppear 1.2s ease 2.1s forwards;
+}
+
+.scene.is-revealed .second-message h2 {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+}
+
+.scene.is-revealed .second-message p:last-child {
+  font-size: 0.82rem;
+  line-height: 1.85;
+}
+
+/* Animaciones propias de la transición */
+@keyframes fadeOutFirstScene {
+  from {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -55%) scale(0.94);
+  }
+}
+
+@keyframes galleryAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes arcPhotoOne {
+  from {
+    opacity: 0;
+    transform: rotate(-9deg) translateY(35px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-9deg) translateY(12px) scale(1);
+  }
+}
+
+@keyframes arcPhotoTwo {
+  from {
+    opacity: 0;
+    transform: rotate(2deg) translateY(35px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(2deg) translateY(-10px) scale(1);
+  }
+}
+
+@keyframes arcPhotoThree {
+  from {
+    opacity: 0;
+    transform: rotate(9deg) translateY(35px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(9deg) translateY(12px) scale(1);
+  }
+}
+
+/* reproductor siempre visible, sin desplazar las escenas */
+.music-player {
+  z-index: 30;
+}
+
+/* diseño responsive para telefofnos: fotos pequeñas, alineadas y centradas */
+@media (max-width: 650px) {
+  .experience {
+    padding: 15px 12px 88px;
+  }
+
+  .scene,
+  .scene.is-revealed {
+    padding: 12px 10px 88px;
+  }
+
+  .scene.is-active .scene-main {
+    width: 100%;
+  }
+
+  .scene.is-active .tree-wrap {
+    width: min(290px, 38vh, 76vw);
+    max-height: 38vh;
+  }
+
+  .scene.is-active .tree {
+    max-height: 38vh;
+  }
+
+  .scene.is-active .message {
+    width: 100%;
+    margin-top: 0;
+    padding: 7px 10px;
+  }
+
+  .scene.is-active .message h2 {
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+  }
+
+  .scene.is-active .message-placeholder {
+    font-size: 0.72rem;
+    line-height: 1.7;
+  }
+
+  .scene.is-revealed .memory-gallery {
+    width: 100%;
+    padding: 8px 2px;
+    gap: 12px;
+  }
+
+  .scene.is-revealed .gallery-title {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
+
+  .scene.is-revealed .photo-stack {
+    gap: 7px;
+    padding: 16px 2px 20px;
+  }
+
+  .scene.is-revealed .photo-card {
+    flex: 1 1 0;
+    width: 33.333%;
+    max-width: 33.333%;
+    padding: 5px 5px 14px;
+  }
+
+  .scene.is-revealed .photo-card img {
+    aspect-ratio: 3 / 4;
+  }
+
+  .scene.is-revealed .photo-card figcaption {
+    padding-top: 7px;
+    font-size: clamp(0.65rem, 2.8vw, 0.85rem);
+  }
+
+  .scene.is-revealed .photo-card--one {
+    animation-name: arcPhotoOneMobile;
+  }
+
+  .scene.is-revealed .photo-card--two {
+    animation-name: arcPhotoTwoMobile;
+  }
+
+  .scene.is-revealed .photo-card--three {
+    animation-name: arcPhotoThreeMobile;
+  }
+
+  .scene.is-revealed .second-message {
+    margin-top: 0;
+    padding: 14px 8px 5px;
+  }
+
+  .scene.is-revealed .second-message h2 {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+  }
+
+  .scene.is-revealed .second-message p:last-child {
+    font-size: 0.72rem;
+    line-height: 1.7;
+  }
+
+  .music-player {
+    right: 50%;
+    bottom: 10px;
+    transform: translateX(50%);
+  }
+}
+
+@keyframes arcPhotoOneMobile {
+  from {
+    opacity: 0;
+    transform: rotate(-7deg) translateY(25px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-7deg) translateY(8px) scale(1);
+  }
+}
+
+@keyframes arcPhotoTwoMobile {
+  from {
+    opacity: 0;
+    transform: rotate(1deg) translateY(25px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(1deg) translateY(-7px) scale(1);
+  }
+}
+
+@keyframes arcPhotoThreeMobile {
+  from {
+    opacity: 0;
+    transform: rotate(7deg) translateY(25px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(7deg) translateY(8px) scale(1);
+  }
+}
+
+/* pcs y ventanas con poca altura */
+@media (max-height: 700px) and (min-width: 651px) {
+  .experience {
+    padding-top: 10px;
+    padding-bottom: 85px;
+  }
+
+  .scene,
+  .scene.is-revealed {
+    padding-top: 8px;
+    padding-bottom: 85px;
+  }
+
+  .scene.is-active .tree-wrap {
+    width: min(300px, 36vh);
+    max-height: 38vh;
+  }
+
+  .scene.is-active .tree {
+    max-height: 38vh;
+  }
+
+  .scene.is-active .message {
+    margin-top: 0;
+    padding: 4px 12px;
+  }
+
+  .scene.is-active .message h2 {
+    font-size: 2.2rem;
+  }
+
+  .scene.is-revealed .memory-gallery {
+    gap: 8px;
+  }
+
+  .scene.is-revealed .photo-stack {
+    padding-top: 8px;
+    padding-bottom: 12px;
+  }
+
+  .scene.is-revealed .photo-card {
+    flex-basis: 205px;
+    width: 205px;
+  }
+
+  .scene.is-revealed .second-message {
+    padding-top: 10px;
+  }
+}
+
+
+/* =========================================================
+   CORRECCION FINAL: TRANSICION ENTRE LAS DOS ESCENAS
+   Este bloque debe permanecer al FINAL de style.css
+========================================================= */
+
+/* La pagina ocupa el viewport */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.experience {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Escena principal */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 20px 20px 90px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.scene.is-active {
+  display: flex;
+  opacity: 1;
+  animation: sceneAppear 1.2s ease forwards;
+}
+
+/* Primera presentación: árbol y dedicatoria */
+.scene.is-active:not(.is-revealed) {
+  overflow: hidden;
+}
+
+.scene.is-active:not(.is-revealed) .scene-main {
+  position: relative;
+  inset: auto;
+  width: min(850px, 100%);
+  max-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  animation: none;
+  pointer-events: auto;
+}
+
+.scene.is-active:not(.is-revealed) .tree-wrap {
+  width: min(360px, 42vh, 78vw);
+  max-height: 46vh;
+  margin: 0 auto;
+}
+
+.scene.is-active:not(.is-revealed) .tree {
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+  object-fit: contain;
+}
+
+.scene.is-active:not(.is-revealed) .message {
+  width: min(580px, 100%);
+  margin: 4px auto 0;
+  padding: 10px 20px 12px;
+  text-align: center;
+}
+
+/* La galería permanece oculta durante la primera escena */
+.memory-gallery {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Segunda presentación */
+.scene.is-revealed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 25px 20px 95px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* El árbol y el primer mensaje desaparecen */
+.scene.is-revealed .scene-main {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(850px, calc(100% - 40px));
+  margin: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: fadeOutFirstScene 1.5s ease forwards;
+}
+
+/* Galería centrada */
+.scene.is-revealed .memory-gallery {
+  position: relative;
+  inset: auto;
+  width: min(950px, 100%);
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  overflow: visible;
+  visibility: visible;
+  opacity: 0;
+  pointer-events: auto;
+  animation: galleryAppear 1.1s ease 1.6s forwards;
+}
+
+.scene.is-revealed .gallery-kicker,
+.scene.is-revealed .gallery-title {
+  text-align: center;
+}
+
+.scene.is-revealed .gallery-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+}
+
+/* Fotografías en arco */
+.scene.is-revealed .photo-stack {
+  width: 100%;
+  max-width: 850px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 38px);
+  padding: 20px 10px 30px;
+}
+
+.scene.is-revealed .photo-card {
+  flex: 0 1 245px;
+  width: 245px;
+  max-width: 30%;
+  min-width: 0;
+  padding: 9px 9px 20px;
+  opacity: 0;
+}
+
+.scene.is-revealed .photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.scene.is-revealed .photo-card--one {
+  animation: arcPhotoOne 1.1s ease 0.35s forwards;
+}
+
+.scene.is-revealed .photo-card--two {
+  animation: arcPhotoTwo 1.1s ease 0.85s forwards;
+}
+
+.scene.is-revealed .photo-card--three {
+  animation: arcPhotoThree 1.1s ease 1.35s forwards;
+}
+
+/* Segunda dedicatoria */
+.scene.is-revealed .second-message {
+  width: min(650px, 100%);
+  margin: 0 auto;
+  padding: 18px 18px 10px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: secondMessageAppear 1.2s ease 2.1s forwards;
+}
+
+/* Animaciones */
+@keyframes fadeOutFirstScene {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes galleryAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reproductor siempre visible */
+.music-player {
+  z-index: 30;
+}
+
+/* Adaptacion a moviles */
+@media (max-width: 650px) {
+  .experience {
+    padding: 12px 10px 85px;
+  }
+
+  .scene,
+  .scene.is-revealed {
+    padding: 12px 10px 85px;
+  }
+
+  .scene.is-active:not(.is-revealed) .tree-wrap {
+    width: min(290px, 38vh, 76vw);
+    max-height: 38vh;
+  }
+
+  .scene.is-active:not(.is-revealed) .tree {
+    max-height: 38vh;
+  }
+
+  .scene.is-active:not(.is-revealed) .message {
+    padding: 7px 10px;
+  }
+
+  .scene.is-active:not(.is-revealed) .message h2 {
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+  }
+
+  .scene.is-revealed .memory-gallery {
+    width: 100%;
+    padding: 10px 2px;
+    gap: 12px;
+  }
+
+  .scene.is-revealed .photo-stack {
+    gap: 7px;
+    padding: 16px 2px 20px;
+  }
+
+  .scene.is-revealed .photo-card {
+    flex: 1 1 0;
+    width: 33.333%;
+    max-width: 33.333%;
+    padding: 5px 5px 14px;
+  }
+
+  .scene.is-revealed .photo-card img {
+    aspect-ratio: 3 / 4;
+  }
+
+  .scene.is-revealed .second-message {
+    padding: 14px 8px 5px;
+  }
+
+  .music-player {
+    right: 50%;
+    bottom: 10px;
+    transform: translateX(50%);
+  }
+}

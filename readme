@@ -1,0 +1,11 @@
+@"
+# Música de la experiencia
+
+Coloca el archivo MP3 de la banda sonora.
+
+Nombre esperado:
+unconditionally-instrumental.mp3
+
+Ruta:
+assets/music/unconditionally-instrumental.mp3
+"@ | Set-Content "assets\music\README.md" -Encoding UTF8

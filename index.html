@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#061228" />
+    <title>Para ti.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="moon"></div>
+      <div class="shooting-star one"></div>
+      <div class="shooting-star two"></div>
+    </div>
+
+    <div class="constellation" id="constellation" aria-hidden="true"></div>
+    <div class="snow snow--far" id="snowFar" aria-hidden="true"></div>
+    <div class="snow snow--near" id="snowNear" aria-hidden="true"></div>
+
+    <div class="forest" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <main class="experience">
+
+      <!-- introduccion -->
+      <section class="intro" id="intro" aria-labelledby="intro-title">
+        <p class="eyebrow">Feliz navidad, mi amor bonito. </p>
+
+        <h1 id="intro-title">
+          Mi pequeño<br />
+          <em>regalo para ti.</em>
+        </h1>
+
+        <p class="intro-copy">
+          Hay algo esperando por ti bajo las estrellas.
+        </p>
+
+        <button class="surprise-button" id="surpriseButton" type="button">
+          <span></span> Tópame, sin miedo. <b></b>
+        </button>
+      </section>
+
+      <!-- escena principal -->
+      <section
+        class="scene"
+        id="christmasScene"
+        aria-label="Escena navideña"
+      >
+
+        <!-- arbol y primer mensaje -->
+        <div class="scene-main">
+
+          <div class="tree-aura" aria-hidden="true"></div>
+
+          <div class="tree-wrap">
+            <div class="top-star" aria-hidden="true">✦</div>
+
+            <!-- arbol de navidad -->
+            <svg
+              class="tree"
+              viewBox="0 0 500 610"
+              role="img"
+              aria-label="Árbol de Navidad iluminado"
+            >
+              <defs>
+                <linearGradient id="pine" x1="0" x2="1">
+                  <stop stop-color="#0b3a35" />
+                  <stop offset=".5" stop-color="#17614a" />
+                  <stop offset="1" stop-color="#062e2c" />
+                </linearGradient>
+
+                <linearGradient id="pineLight" x1="0" x2="1">
+                  <stop stop-color="#155e49" />
+                  <stop offset=".6" stop-color="#25805b" />
+                  <stop offset="1" stop-color="#0a493b" />
+                </linearGradient>
+
+                <radialGradient id="bauble">
+                  <stop offset="0" stop-color="#fff1bf" />
+                  <stop offset=".18" stop-color="#c83f48" />
+                  <stop offset="1" stop-color="#691c32" />
+                </radialGradient>
+              </defs>
+
+              <ellipse class="tree-shadow" cx="250" cy="575" rx="177" ry="20" />
+              <path class="trunk" d="M226 478h48l18 97h-84z" />
+
+              <g class="branches">
+                <path
+                  d="M250 72 157 277l45-12-111 188 100-20-103 105h324L309 433l100 20-111-188 45 12z"
+                  fill="url(#pine)"
+                />
+
+                <path
+                  d="M250 99 190 255l57-21-99 168 89-15-91 99h208l-91-99 89 15-99-168 57 21z"
+                  fill="url(#pineLight)"
+                  opacity=".74"
+                />
+
+                <path
+                  class="branch-line"
+                  d="M157 277q91 30 186 0M108 452q140 40 284 0M88 538q160 35 324 0"
+                />
+              </g>
+
+              <g class="garlands">
+                <path d="M159 274q89 63 184 0" />
+                <path d="M116 388q132 78 269 0" />
+                <path d="M88 496q159 81 324 0" />
+              </g>
+
+              <g class="lights">
+                <circle cx="250" cy="166" r="5" />
+                <circle cx="201" cy="256" r="6" />
+                <circle cx="305" cy="254" r="5" />
+                <circle cx="167" cy="349" r="6" />
+                <circle cx="251" cy="335" r="5" />
+                <circle cx="342" cy="359" r="6" />
+                <circle cx="125" cy="453" r="6" />
+                <circle cx="215" cy="440" r="5" />
+                <circle cx="294" cy="459" r="6" />
+                <circle cx="375" cy="458" r="5" />
+              </g>
+
+              <g class="baubles">
+                <circle cx="245" cy="225" r="13" />
+                <circle cx="174" cy="311" r="15" />
+                <circle cx="318" cy="321" r="14" />
+                <circle cx="143" cy="409" r="16" />
+                <circle cx="262" cy="400" r="15" />
+                <circle cx="357" cy="430" r="16" />
+                <circle cx="220" cy="498" r="15" />
+              </g>
+            </svg>
+
+            <div class="gifts" aria-hidden="true">
+              <div class="gift gift--gold"></div>
+              <div class="gift gift--red"></div>
+              <div class="gift gift--green"></div>
+            </div>
+          </div>
+
+          <!-- primera dedicatoria-->
+          <article class="message" id="message">
+            <span class="message-sparkle">✦</span>
+
+            <p class="message-kicker">Para mi amor bonito.</p>
+
+            <h2>Feliz Navidad, mi amor</h2>
+
+            <p class="message-placeholder">
+              Simplemente quería iluminar un poquito más tu noche, decirte lo
+              mucho que te adoro, lo mucho que te extraño y lo orgullosa que
+              estoy de ti. Te amo, feliz navidad mi negra hermosa❤️.
+            </p>
+          </article>
+
+        </div>
+
+        <!-- segunda dedicatoria -->
+        <section class="memory-gallery" id="memoryGallery">
+
+          <p class="gallery-kicker">Un pedacito de nosotras</p>
+
+          <h2 class="gallery-title">Tú, siempre has sido tú.</h2>
+
+          <div class="photo-stack">
+
+            <!-- primera foto -->
+            <figure class="photo-card photo-card--one">
+              <img
+                src="assets/photos/Mi foto favorita.jpeg"
+                alt="Primera fotografía especial"
+                loading="lazy"
+              />
+              <figcaption>Mi foto favorita de ti.</figcaption>
+            </figure>
+
+            <!-- segunda foto -->
+            <figure class="photo-card photo-card--two">
+              <img
+                src="assets/photos/Perfecta.jpeg"
+                alt="Segunda fotografía especial"
+                loading="lazy"
+              />
+              <figcaption>Te ves perfecta.</figcaption>
+            </figure>
+
+            <!-- tercera foto -->
+            <figure class="photo-card photo-card--three">
+              <img
+                src="assets/photos/Tus ojitos.jpeg"
+                alt="Tercera fotografía especial"
+                loading="lazy"
+              />
+              <figcaption>Tus ojos se ven preciosos.</figcaption>
+            </figure>
+
+          </div>
+
+          <!-- segundo parrafo -->
+          <article class="second-message" id="secondMessage">
+            <span class="second-message-sparkle">✦</span>
+
+            <p class="message-kicker">Tengo un último mensaje para ti amor.</p>
+
+            <h2>Esta es la primera navidad de muchas más juntas, t'estimo molt.</h2>
+
+          </article>
+
+        </section>
+
+      </section>
+    </main>
+
+    <!-- reproductor de musica -->
+    <aside class="music-player" aria-label="Reproductor de música">
+
+      <audio id="backgroundMusic" preload="metadata"></audio>
+
+      <button
+        class="music-toggle"
+        id="musicToggle"
+        type="button"
+        aria-label="Reproducir música"
+        aria-pressed="false"
+      >
+        <span>▶</span>
+      </button>
+
+      <div class="music-info">
+        <span>El ambiente</span>
+        <small id="musicStatus">Añade tu MP3 para escuchar</small>
+      </div>
+
+      <label class="volume">
+        <span class="sr-only">Volumen</span>
+
+        <input
+          id="volumeControl"
+          type="range"
+          min="0"
+          max="100"
+          value="70"
+          aria-label="Volumen"
+        />
+      </label>
+
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
